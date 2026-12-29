@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i2.anton.market https://i.anton.market https://marketapp.org; connect-src 'self';">
+  <title>MarketApp · Подарки</title>
+  <link rel="stylesheet" href="widget.css">
+  <script src="lottie_light.min.js" defer></script>
+  <script src="widget.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="flame" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12.9 1.2c.9 5.3-6 7.5-4.3 12.1-1.6-.6-2.4-2.2-2.6-4.2C1 15.1 4.7 23 12 23s11.3-7.9 5.7-15.2c.2 2-1 3.2-1.5 3.4C17 7.3 15.6 3.6 12.9 1.2Z"/>
+      <path fill="#fff1bd" d="M12 21.3c-3.1 0-4.8-3.2-2.4-6.1 0 1 .6 1.8 1.2 2.1-.1-2 2.4-3 2.4-5.2 3.7 4.1 3.3 9.2-1.2 9.2Z"/>
+    </symbol>
+  </svg>
+  <template id="deal-marker"><span class="deal-marker" role="img" aria-label="Сочный лот"><svg aria-hidden="true"><use href="#flame"/></svg></span></template>
+  <header class="toolbar">
+    <div class="title-group">
+      <h1>Подарки в аренду</h1>
+      <span class="filter">Black</span>
+    </div>
+    <div class="actions">
+      <button id="deals-only" type="button" aria-pressed="false" aria-label="Только сочные лоты" title="Только сочные лоты · Сравниваем ставку с ценой Black и недавними арендами этой коллекции">
+        <svg aria-hidden="true"><use href="#flame"/></svg><span>Сочные</span><b id="deal-count">0</b>
+      </button>
+      <button id="pin" type="button" aria-label="Поверх окон" title="Поверх окон" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 3 6 6-3 1-3 4v3l-2 2-4-4-6 6m6-6-4-4 2-2h3l4-3 1-3Z"/></svg>
+      </button>
+      <a id="market" href="https://marketapp.org/rent/?tab=market&amp;sort_by=recently_touch&amp;subtab=gifts&amp;view=grid&amp;attrs=Backdrop~Black&amp;max_price=0.15" aria-label="Открыть MarketApp" title="Открыть MarketApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/></svg>
+      </a>
+    </div>
+  </header>
+  <div class="feed-meta">
+    <div class="connection"><i id="dot" data-state="loading"></i><span id="status" role="status">Подключение к MarketApp…</span></div>
+    <time id="clock" title="Последний ответ MarketApp"></time>
+  </div>
+  <main>
+    <section class="returns" aria-labelledby="returns-heading" data-loading="true">
+      <div class="returns-head">
+        <h2 id="returns-heading" title="Подарки с автоматическим перевыставлением по окончании аренды">Скоро в аренде</h2>
+        <button id="show-returns" type="button" aria-expanded="false" aria-controls="returns-list" hidden>Показать все</button>
+      </div>
+      <p id="returns-note" role="status">Ищем ближайшие окончания аренды…</p>
+      <template id="return-card">
+        <a class="return-row">
+          <span class="return-art"></span>
+          <span class="return-title"></span>
+          <span class="return-date"></span>
+          <span class="return-price"><img class="price-crystal" src="crystal.svg" alt="TON"><span></span><small>/день</small></span>
+          <time><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14V9m-3-7h6m-3 0v3m6 3 2-2"/></svg><span></span></time>
+        </a>
+      </template>
+      <div id="returns-list"></div>
+    </section>
+    <h2 class="market-heading">Доступны сейчас</h2>
+    <p id="empty" role="status">Загружаю подарки…</p>
+    <section id="gifts" aria-label="Последние предложения"></section>
+  </main>
+</body>
+</html>
